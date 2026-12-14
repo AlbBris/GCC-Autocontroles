@@ -1,4 +1,4 @@
-# GCC – Autocontrôles | V1.3 Seuils
+# GCC – Autocontrôles | V1.4 Seuils
 
 Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre. Aucun plan ni relevé réel n'est inclus dans le dépôt.
 
@@ -20,7 +20,10 @@ Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre
 Charte jaune et anthracite GCC, logo optimisé (en-tête, favicon et icône de raccourci iOS), mise en page responsive, raccourcis plan/fiche, légende et schéma de principe dynamique du seuil. Les calculs et le format des sauvegardes restent ceux de la V1.2.
 
 ## Limites de la V1
-Stockage IndexedDB local par navigateur/origine ; pas de compte, synchronisation, historique de reprise, PDF de rapport ou vrai mode PWA hors connexion. Un chantier actif à la fois (sauvegarde/restauration pour changer). Les PDF sont rasterisés, pas de vectorisation. Les plans importés ne sont pas versionnés. Une sauvegarde JSON peut contenir des données confidentielles : conserver sur un espace interne approuvé. Le CDN fournit le code PDF.js, pas un service de conversion des plans. Une future version devra intégrer les dépendances localement et tester l'usage hors connexion.
+Stockage IndexedDB local par navigateur/origine ; pas de compte, synchronisation, historique de reprise ou vrai mode PWA hors connexion. Un chantier actif à la fois (sauvegarde/restauration pour changer). Les PDF sont rasterisés, pas de vectorisation. Les plans importés ne sont pas versionnés. Une sauvegarde JSON peut contenir des données confidentielles : conserver sur un espace interne approuvé. Le CDN fournit le code PDF.js, pas un service de conversion des plans. Une future version devra intégrer les dépendances localement et tester l'usage hors connexion.
 
 ## Dépôt GitHub
 Ce dépôt contient uniquement le code source générique. Il est actuellement public : ne jamais commiter de plan, relevé, fichier de sauvegarde ou secret. GitHub Pages peut servir l'application statique ; vérifier les règles de confidentialité de l'entreprise avant activation. Les données sont conservées dans le navigateur, et non dans GitHub.
+
+## Export PDF V1.4
+Cliquer sur Exporter PDF. Choisir tous les plans ou le plan actif, puis tous les seuils, les non-conformités ou les contrôles à compléter. Le rapport contient une synthèse et un tableau par plan, ainsi que des plans annotés A3 ou A4 paysage et des fiches détaillées facultatives. Les mesures et tolérances proviennent de la V1.3, sans changer les calculs. Génération locale sans bibliothèque PDF externe. Les plans restent rasterisés : les impressions ne sont pas à l’échelle. Le format A4/A3 est mixte si A3 choisi. Pour les zones très denses, se reporter au tableau associé. L’export des fiches inclut les observations et consignes : vérifier le périmètre avant diffusion.
