@@ -1,4 +1,4 @@
-# GCC – Autocontrôles | V1 Seuils
+# GCC – Autocontrôles | V1.3 Seuils
 
 Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre. Aucun plan ni relevé réel n'est inclus dans le dépôt.
 
@@ -13,7 +13,11 @@ Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre
 - Décalage latéral = valeur absolue de la différence des deux écarts.
 - Pente = dénivelé / distance horizontale × 100, positive vers l'extérieur. Le mode « sens uniquement » est distinct du contrôle chiffré.
 - Critères initialement vides. Une non-conformité certaine est signalée même si d'autres contrôles sont incomplets. Une pente non applicable exige une justification.
-- Les critères sont communs au chantier dans cette V1. La conformité n'est pas une validation réglementaire.
+- Les critères généraux du chantier sont personnalisables par seuil. La largeur de l’ouverture permet de calculer le dévers latéral. La conformité n'est pas une validation réglementaire.
+- Le traitement, son avancement et les consignes sont enregistrés séparément du résultat de conformité. Le recontrôle ne conserve pas encore un historique distinct des mesures.
+
+## Interface V1.3
+Charte jaune et anthracite GCC, logo optimisé (en-tête, favicon et icône de raccourci iOS), mise en page responsive, raccourcis plan/fiche, légende et schéma de principe dynamique du seuil. Les calculs et le format des sauvegardes restent ceux de la V1.2.
 
 ## Limites de la V1
 Stockage IndexedDB local par navigateur/origine ; pas de compte, synchronisation, historique de reprise, PDF de rapport ou vrai mode PWA hors connexion. Un chantier actif à la fois (sauvegarde/restauration pour changer). Les PDF sont rasterisés, pas de vectorisation. Les plans importés ne sont pas versionnés. Une sauvegarde JSON peut contenir des données confidentielles : conserver sur un espace interne approuvé. Le CDN fournit le code PDF.js, pas un service de conversion des plans. Une future version devra intégrer les dépendances localement et tester l'usage hors connexion.

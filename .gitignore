@@ -10,3 +10,6 @@
 .env.*
 .DS_Store
 node_modules/
+
+# Identité visuelle publique de l'application uniquement
+!assets/logo-gcc-autocontroles.png
