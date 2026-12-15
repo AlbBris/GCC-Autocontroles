@@ -13,3 +13,6 @@ Prototype architecture fonctionnelle. Les nouveaux formulaires s'impriment en PD
 
 ## V2.1 – Modèles intégrés
 Les 14 modèles vierges issus du classeur fourni sont disponibles par défaut, sans import JSON. Seules les définitions de champs et leurs choix sont distribués avec le code public ; aucun classeur d'origine, plan, contrôle rempli, signature ni sauvegarde n'est publié. Les modèles personnalisés existants gardent la priorité et les fiches conservent leur copie du modèle. La V1 et son stockage restent inchangés.
+
+## V2.2 – Formulaires directement utilisables
+Le choix d’un type GCC affiche immédiatement la fiche complète (sections, champs, choix du classeur). Un brouillon non enregistré est présenté sans créer de relevé fictif ; la première saisie ou le bouton « Créer cette fiche » enregistre une fiche, sans cocher automatiquement les réponses. Les choix sont affichés sous forme de boutons. Les modèles et fiches existants restent inchangés.
