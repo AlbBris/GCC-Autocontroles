@@ -1,4 +1,4 @@
-# GCC – Autocontrôles | V1.9 Seuils
+# GCC – Autocontrôles | V1.10 Seuils
 
 Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre. Aucun plan ni relevé réel n'est inclus dans le dépôt.
 
@@ -42,3 +42,6 @@ Renseigner la cote de brut fini de référence du plan (m NGF) pour préremplir 
 
 ## V1.9 – Sol fini et réservation GO
 Le plan et chaque seuil peuvent définir la cote du sol fini en mètres NGF et la réservation positive en mm (ex. 341,000 m et 10 mm donnent une cote GO de 340,990 m). Le niveau mesuré peut être saisi en NGF, en mm signés par rapport au zéro fini ou directement en écart au GO. En mode zéro fini, la réservation est ajoutée au niveau signé pour obtenir l’écart au GO ; -10 mm avec 10 mm de réservation donne 0 mm d’écart. Les anciennes cotes GO directes sont conservées et ne sont pas interprétées comme des cotes finies. Les références sont copiées lors de la création d’un seuil et peuvent être réappliquées manuellement avec confirmation. Le PDF et le CSV distinguent les trois valeurs. Aucune valeur réelle de chantier n’est intégrée par défaut.
+
+## V1.10 – Application groupée des références
+Dans les paramètres du plan, choisir le plan actif ou tout le chantier puis cliquer sur « Appliquer à tous les seuils ». L’application complète copie les références du plan source aux seuils et plans du périmètre après confirmation. Attention : les niveaux NGF particuliers sont remplacés. L’option réservation seule conserve les zéros finis et ignore les références directes GO. Les mesures, modes de saisie, tolérances et traitements ne changent pas ; les écarts calculés et statuts sont actualisés. Les références du plan sont conservées pour les nouveaux seuils. Les exports utilisent automatiquement ces valeurs.
