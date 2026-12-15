@@ -1,4 +1,4 @@
-# GCC – Autocontrôles | V1.4 Seuils
+# GCC – Autocontrôles | V1.5 Seuils
 
 Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre. Aucun plan ni relevé réel n'est inclus dans le dépôt.
 
@@ -27,3 +27,6 @@ Ce dépôt contient uniquement le code source générique. Il est actuellement p
 
 ## Export PDF V1.4
 Cliquer sur Exporter PDF. Choisir tous les plans ou le plan actif, puis tous les seuils, les non-conformités ou les contrôles à compléter. Le rapport contient une synthèse et un tableau par plan, ainsi que des plans annotés A3 ou A4 paysage et des fiches détaillées facultatives. Les mesures et tolérances proviennent de la V1.3, sans changer les calculs. Génération locale sans bibliothèque PDF externe. Les plans restent rasterisés : les impressions ne sont pas à l’échelle. Le format A4/A3 est mixte si A3 choisi. Pour les zones très denses, se reporter au tableau associé. L’export des fiches inclut les observations et consignes : vérifier le périmètre avant diffusion.
+
+## Export PDF V1.5
+Les plans annotés sont suivis immédiatement du tableau correspondant. Les tableaux A4 paysage incluent largeur, écarts, dévers, pente, conformité, traitement, avancement, consignes et observations même si les fiches détaillées sont désactivées. Synthèse et fiches en A4 portrait ; plans en A3 ou A4 paysage. Les tolérances détaillées figurent dans les fiches facultatives. La génération reste locale.
