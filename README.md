@@ -1,4 +1,4 @@
-# GCC – Autocontrôles | V1.7 Seuils
+# GCC – Autocontrôles | V1.8 Seuils
 
 Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre. Aucun plan ni relevé réel n'est inclus dans le dépôt.
 
@@ -36,3 +36,6 @@ Saisir l’écart transversal mesuré (bord à bord ou planéité sous règle) e
 
 ## V1.7 – Acceptation sans reprise
 Le choix explicite « Aucune reprise nécessaire » classe le seuil comme conforme dans le suivi (repère vert, compteurs, filtres et exports). Le résultat technique initial est calculé séparément et reste visible dans la fiche, le CSV et le PDF. Un choix non défini ne déclenche aucune acceptation. Les écarts nécessitant une validation doivent être documentés dans les observations. Changer de traitement rétablit le statut calculé. Aucun changement de tolérances ou de stockage.
+
+## V1.8 – Brut fini et export simplifié
+Renseigner la cote de brut fini de référence du plan (m NGF) pour préremplir les nouveaux seuils. Chaque seuil conserve une cote propre, modifiable dans les deux modes altimétriques. Les références déjà enregistrées ne sont pas changées automatiquement. En mode NGF, les écarts sont calculés par rapport à cette référence ; en mode relatif, les écarts saisis restent inchangés. Le PDF A4 paysage privilégie les écarts explicites sous/au-dessus du NBF, les tolérances, le traitement et les consignes ; les fiches détaillées sont facultatives et désactivées par défaut. Les écarts techniques restent visibles même si le seuil est accepté sans reprise.
