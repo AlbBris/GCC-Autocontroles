@@ -1,4 +1,4 @@
-# GCC – Autocontrôles | V1.5 Seuils
+# GCC – Autocontrôles | V1.6 Seuils
 
 Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre. Aucun plan ni relevé réel n'est inclus dans le dépôt.
 
@@ -30,3 +30,6 @@ Cliquer sur Exporter PDF. Choisir tous les plans ou le plan actif, puis tous les
 
 ## Export PDF V1.5
 Les plans annotés sont suivis immédiatement du tableau correspondant. Les tableaux A4 paysage incluent largeur, écarts, dévers, pente, conformité, traitement, avancement, consignes et observations même si les fiches détaillées sont désactivées. Synthèse et fiches en A4 portrait ; plans en A3 ou A4 paysage. Les tolérances détaillées figurent dans les fiches facultatives. La génération reste locale.
+
+## V1.6 – Contrôles transversal et NGF distincts
+Saisir l’écart transversal mesuré (bord à bord ou planéité sous règle) et sa tolérance correspondante, puis la cote brute théorique du seuil et les cotes absolues NGF de chaque bord en mètres. Les écarts signés et le dénivelé sont calculés en mm. Les anciennes saisies relatives au NBF restent disponibles sans inventer de cotes NGF ; leur dénivelé historique est identifié comme ancien calcul. Les deux modes de mesure transversale ne sont pas interchangeables. Les exports PDF et CSV incluent les nouvelles valeurs. Aucun seuil de tolérance n’est imposé par défaut.
