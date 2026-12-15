@@ -1,4 +1,4 @@
-# GCC – Autocontrôles | V1.8 Seuils
+# GCC – Autocontrôles | V1.9 Seuils
 
 Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre. Aucun plan ni relevé réel n'est inclus dans le dépôt.
 
@@ -39,3 +39,6 @@ Le choix explicite « Aucune reprise nécessaire » classe le seuil comme confor
 
 ## V1.8 – Brut fini et export simplifié
 Renseigner la cote de brut fini de référence du plan (m NGF) pour préremplir les nouveaux seuils. Chaque seuil conserve une cote propre, modifiable dans les deux modes altimétriques. Les références déjà enregistrées ne sont pas changées automatiquement. En mode NGF, les écarts sont calculés par rapport à cette référence ; en mode relatif, les écarts saisis restent inchangés. Le PDF A4 paysage privilégie les écarts explicites sous/au-dessus du NBF, les tolérances, le traitement et les consignes ; les fiches détaillées sont facultatives et désactivées par défaut. Les écarts techniques restent visibles même si le seuil est accepté sans reprise.
+
+## V1.9 – Sol fini et réservation GO
+Le plan et chaque seuil peuvent définir la cote du sol fini en mètres NGF et la réservation positive en mm (ex. 341,000 m et 10 mm donnent une cote GO de 340,990 m). Le niveau mesuré peut être saisi en NGF, en mm signés par rapport au zéro fini ou directement en écart au GO. En mode zéro fini, la réservation est ajoutée au niveau signé pour obtenir l’écart au GO ; -10 mm avec 10 mm de réservation donne 0 mm d’écart. Les anciennes cotes GO directes sont conservées et ne sont pas interprétées comme des cotes finies. Les références sont copiées lors de la création d’un seuil et peuvent être réappliquées manuellement avec confirmation. Le PDF et le CSV distinguent les trois valeurs. Aucune valeur réelle de chantier n’est intégrée par défaut.
