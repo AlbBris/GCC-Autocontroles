@@ -1,4 +1,4 @@
-# GCC – Autocontrôles | V1.6 Seuils
+# GCC – Autocontrôles | V1.7 Seuils
 
 Prototype web mobile sans serveur, destiné au relevé des seuils de gros œuvre. Aucun plan ni relevé réel n'est inclus dans le dépôt.
 
@@ -33,3 +33,6 @@ Les plans annotés sont suivis immédiatement du tableau correspondant. Les tabl
 
 ## V1.6 – Contrôles transversal et NGF distincts
 Saisir l’écart transversal mesuré (bord à bord ou planéité sous règle) et sa tolérance correspondante, puis la cote brute théorique du seuil et les cotes absolues NGF de chaque bord en mètres. Les écarts signés et le dénivelé sont calculés en mm. Les anciennes saisies relatives au NBF restent disponibles sans inventer de cotes NGF ; leur dénivelé historique est identifié comme ancien calcul. Les deux modes de mesure transversale ne sont pas interchangeables. Les exports PDF et CSV incluent les nouvelles valeurs. Aucun seuil de tolérance n’est imposé par défaut.
+
+## V1.7 – Acceptation sans reprise
+Le choix explicite « Aucune reprise nécessaire » classe le seuil comme conforme dans le suivi (repère vert, compteurs, filtres et exports). Le résultat technique initial est calculé séparément et reste visible dans la fiche, le CSV et le PDF. Un choix non défini ne déclenche aucune acceptation. Les écarts nécessitant une validation doivent être documentés dans les observations. Changer de traitement rétablit le statut calculé. Aucun changement de tolérances ou de stockage.
