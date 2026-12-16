@@ -906,8 +906,7 @@ progress::-webkit-progress-value {
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
-.album,
-.printPhotos {
+.album {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px;
@@ -943,9 +942,7 @@ progress::-webkit-progress-value {
   margin: auto;
   max-width: 100%;
 }
-#qualityPrint {
-  display: none;
-}
+
 @media (hover: hover) {
   .shortcut:hover:not(:disabled),
   .metric:hover:not(:disabled) {
@@ -1481,87 +1478,6 @@ progress::-webkit-progress-value {
     font-size: 14px;
   }
 }
-@media print {
-  body.printing > *:not(#qualityPrint) {
-    display: none !important;
-  }
-  body.printing #qualityPrint {
-    display: block;
-    font-size: 10pt;
-    background: white;
-  }
-  body.printing {
-    background: white;
-  }
-  #qualityPrint article {
-    break-after: page;
-  }
-  #qualityPrint article:last-child {
-    break-after: auto;
-  }
-  #qualityPrint h1 {
-    font-size: 17pt;
-    border-bottom: 4px solid #ffd800;
-    padding-bottom: 6px;
-  }
-  #qualityPrint h2 {
-    font-size: 11pt;
-    padding: 5px;
-    margin: 7px 0 3px;
-    background: #eee;
-    break-after: avoid;
-  }
-  #qualityPrint p {
-    margin: 6px 0;
-  }
-  .printRow {
-    display: grid;
-    grid-template-columns: 45% 1fr;
-    gap: 8px;
-    border-bottom: 1px solid #ddd;
-    padding: 4px 0;
-    break-inside: avoid;
-    white-space: pre-wrap;
-  }
-  .printRow img {
-    max-width: 90%;
-    max-height: 55px;
-  }
-  .printPhotos {
-    grid-template-columns: 1fr 1fr;
-  }
-  .printPhotos img {
-    width: 100%;
-    height: 62mm;
-    object-fit: contain;
-    break-inside: avoid;
-  }
-  .printPlan {
-    width: 115mm;
-    margin: 8mm auto;
-    position: relative;
-    break-inside: avoid;
-  }
-  .printPlan img {
-    display: block;
-    width: 100%;
-  }
-  .printPin {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    border: 2px solid #b01919;
-    border-radius: 50%;
-    text-align: center;
-    line-height: 16px;
-    width: 20px;
-    background: white;
-    color: #b01919;
-  }
-  @page {
-    size: A4;
-    margin: 13mm;
-  }
-}
 .signedField {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44px;
@@ -1672,5 +1588,30 @@ progress::-webkit-progress-value {
   }
   .fast .grow small {
     display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .editbar .quickPDF {
+    order: 5;
+    margin-left: auto;
+    background: transparent;
+    min-height: 36px;
+    border: none;
+  }
+  .editbar .formState {
+    flex-basis: calc(100% - 60px);
+  }
+  .editbar {
+    row-gap: 1px;
+  }
+  .editbar .formState .badge {
+    align-self: center;
+  }
+  .group,
+  .choice,
+  .sign,
+  .field2 {
+    scroll-margin-top: 122px;
   }
 }

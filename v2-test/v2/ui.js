@@ -493,7 +493,19 @@ export function mountQuality(api) {
           $('stateFilter').value === 'issue' ? 'Écarts à traiter' : 'Suivi des écarts';
       list();
     };
-  $('printAll').onclick = () => printRows(filtered());
+  $('printAll').onclick = () => {
+    const scopeLabel = [
+      view === 'nc' ? 'Suivi des écarts' : 'Registre',
+      ...['typeFilter', 'stateFilter', 'planFilter'].map((id) => $(id).selectedOptions[0]?.textContent),
+      $('search').value.trim() ? 'Recherche « ' + $('search').value.trim() + ' »' : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    api.exportPDF(
+      filtered().map(({ r }) => ({ r })),
+      { grouped: true, scopeLabel },
+    );
+  };
   $('exportList').onclick = () => {
     const rows = [
       [
@@ -1124,13 +1136,11 @@ export function mountQuality(api) {
       'danger',
       'trash',
     );
-    const print = btn(
-      'Imprimer / PDF',
-      () => printRows([{ r, s: evaluateRecord(r).status, title: name(r.template), kind: 'forms' }]),
-      '',
-      'print',
-    );
+    const print = btn('Exporter la fiche PDF', () => api.exportPDF([{ r }]), '', 'print');
     conclusion.append(block('bar finish', done, again), block('bar', print, remove));
+    const quickPDF = tool('Exporter en PDF', () => api.exportPDF([{ r }]), 'download');
+    bar.insertBefore(quickPDF, next);
+    quickPDF.classList.add('quickPDF');
     const stateHint = el('p', null, 'hint');
     aside.append(
       block(
@@ -1321,84 +1331,6 @@ export function mountQuality(api) {
       URL.revokeObjectURL(url);
     }
   }
-  async function printRows(rows) {
-    const area = $('qualityPrint');
-    area.replaceChildren();
-    for (const { r, s, title, kind } of rows) {
-      const plan = findPlan(r.planId);
-      const page = el('article');
-      page.append(
-        el('h1', 'GCC  /  ' + title + ' · ' + r.ref),
-        el('p', [project().project, plan?.name, r.loc, date(r.updated)].filter(Boolean).join(' · ')),
-        status(s),
-      );
-      const line = (label, value) =>
-        page.append(
-          block(
-            'printRow',
-            el('strong', label),
-            value instanceof HTMLElement ? value : el('span', value || '—'),
-          ),
-        );
-      if (kind === 'thresholds') {
-        const v = api.threshold(r);
-        line('Résultat technique', labels[v.technicalStatus]);
-        line('Accepté sans reprise', v.acceptedWithoutRepair ? 'Oui' : 'Non');
-        line('Écart gauche / droite (mm)', [v.left ?? '—', v.right ?? '—'].join(' / '));
-        line('Écart transversal (mm)', String(v.transverse ?? '—'));
-        line('Pente (%)', v.pct == null ? '—' : v.pct.toFixed(2));
-        line('Observations', r.note);
-        line('Consignes', r.treatmentNote);
-      } else {
-        if (r.assignee) line('Chargé de la reprise', r.assignee);
-        if (r.deadline) line('Échéance', r.deadline);
-        if (r.linkedFrom) line('Fiche d’origine', records().find((x) => x.id === r.linkedFrom)?.ref);
-        for (const f of r.template.fields) {
-          if (
-            f.type === 'S' &&
-            f.id === 'r3' &&
-            String(r.templateId).startsWith('xlsx:') &&
-            !isNC(r.template)
-          )
-            continue;
-          if (f.type === 'S') {
-            page.append(el('h2', textLabel(f.label)));
-            continue;
-          }
-          if (f.type === 'RM') {
-            page.append(el('p', f.label));
-            continue;
-          }
-          const v = r.answers[f.id];
-          line(
-            textLabel(f.label),
-            f.type === 'SIGN' ? (validPhoto(v) ? thumb(v, 'Signature') : 'Non signée') : v,
-          );
-          if (r.pointNotes?.[f.id]) line('Observation', r.pointNotes[f.id]);
-        }
-        if (r.validation)
-          line(
-            'Décision complémentaire',
-            r.validation === 'bad' ? 'Non conforme' : 'Validation des choix neutres',
-          );
-        page.append(block('printPhotos', ...photos(r).map((url) => thumb(url, 'Photo'))));
-      }
-      if (plan && r.x != null) {
-        const pin = el('b', '+', 'printPin');
-        pin.style.left = r.x * 100 + '%';
-        pin.style.top = r.y * 100 + '%';
-        page.append(block('printPlan', thumb(plan.image, plan.name), pin));
-      }
-      area.append(page);
-    }
-    await Promise.all([...area.querySelectorAll('img')].map((im) => im.decode().catch(() => {})));
-    document.body.classList.add('printing');
-    window.print();
-  }
-  window.addEventListener('afterprint', () => {
-    document.body.classList.remove('printing');
-    $('qualityPrint').replaceChildren();
-  });
   return {
     show,
     refresh,

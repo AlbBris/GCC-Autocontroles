@@ -81,7 +81,7 @@ summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.4}details[op
 .report-dialog{padding:0;border:1px solid var(--line);border-radius:18px;width:min(510px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);box-shadow:0 18px 70px #0005}.report-dialog::backdrop{background:#20212499}.report-head{padding:18px 20px 14px;border-bottom:4px solid var(--gcc-yellow);background:var(--gcc-charcoal);color:white}.report-head h2{margin:0;font-size:21px}.report-head p{margin:5px 0 0;color:#ddd}.report-body{padding:18px 20px}.report-check{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);margin:14px 0}.report-check input{width:20px;min-height:20px;height:20px;accent-color:var(--gcc-charcoal);flex:none}.report-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.report-actions .primary{flex:1}.report-count{background:var(--surface-2);padding:10px 12px;border-radius:10px;margin-top:12px;font-size:13px;font-weight:700}.report-status{font-size:12px;color:var(--muted);min-height:17px;margin-top:8px}@media(max-width:480px){.report-body{padding:15px}.report-head{padding:15px}.project-actions #pdf{grid-column:1/-1}}
 .bulk-ref{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}.bulk-check{display:flex;align-items:flex-start;gap:8px;margin:12px 0 6px;font-size:12px;line-height:1.4}.bulk-check input{width:18px;height:18px;min-height:0;flex-shrink:0;margin:0;accent-color:var(--gcc-yellow)}.bulk-ref .hint{margin:8px 0}
 </style><link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="./v2/quality.css?v=2.3">
+<link rel="stylesheet" href="./v2/quality.css?v=2.4">
 </head><body>
 <header><div class="top">
 <button class="wordmark" data-go="dashboard"><img alt="GCC" width="44" height="44" src="./assets/logo-gcc-autocontroles.png"><strong>Autocontrôles</strong></button>
@@ -277,6 +277,7 @@ summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.4}details[op
 <small>Choisis un repère sur le plan ou crée un nouveau seuil pour commencer le relevé.</small>
 </div>
 <div id="form" class="hidden">
+<button id="pointPDF" type="button" class="report-button" style="width:100%;margin-bottom:12px">Exporter ce seuil en PDF</button>
 <div id="overall" class="result" aria-live="polite">
 </div>
 <div class="form-section" style="border-top:0;padding-top:0;margin-top:0">
@@ -559,9 +560,9 @@ summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.4}details[op
 </div>
 </section>
 
-<footer><span id="sync"></span><span id="offline">Connexion requise au premier accès</span><span>GCC Autocontrôles · V2.3</span></footer>
+<footer><span id="sync"></span><span id="offline">Connexion requise au premier accès</span><span>GCC Autocontrôles · V2.4</span></footer>
 </main>
-<div id="qualityPrint"></div><dialog id="pdfDialog" class="report-dialog" aria-labelledby="pdfTitle">
+<dialog id="pdfDialog" class="report-dialog" aria-labelledby="pdfTitle">
 <div class="report-head">
 <h2 id="pdfTitle">Exporter le rapport PDF</h2>
 <p>Autocontrôles GCC · Relevés et reprises</p>
@@ -578,8 +579,9 @@ summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.4}details[op
 <label for="pdfFilter">Résultats à exporter</label>
 <select id="pdfFilter">
 <option value="all">Rapport complet – tous les seuils</option>
-<option value="bad">Plan de reprises – non conformes</option>
-<option value="partial">Contrôles à compléter</option>
+<option value="bad">Non conformes techniquement</option>
+<option value="partial">Contrôles techniques à compléter</option>
+<option value="repair">Reprises à prévoir, hors acceptations sans reprise</option>
 </select>
 </div>
 <div class="field">
@@ -596,10 +598,10 @@ summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.4}details[op
 </select>
 </div>
 <label class="report-check">
-<input id="pdfDetails" type="checkbox">Ajouter les fiches détaillées (facultatif)</label>
+<input id="pdfDetails" type="checkbox" checked>Inclure les fiches détaillées avec schémas</label>
 <div id="pdfCount" class="report-count" aria-live="polite">
 </div>
-<p class="hint">Synthèse et fiches en A4 portrait ; tableaux de relevés et de reprises en A4 paysage. Le tableau simplifié contient la référence du brut fini, les écarts, les tolérances, le statut et les consignes. Le PDF est généré localement.</p>
+<p class="hint">Synthèse cliquable, comparatif en A4 paysage et fiches illustrées en A4 portrait. Le résultat technique reste visible en cas d’acceptation sans reprise.</p>
 <div id="pdfStatus" class="report-status" role="status" aria-live="polite">
 </div>
 <div class="report-actions">
@@ -610,7 +612,7 @@ summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.4}details[op
 </dialog>
 <script type="module">
 import {normalizeProject,workspaceFrom} from './v2/engine.js?v=2.1';
-import {mountQuality} from './v2/ui.js?v=2.3';
+import {mountQuality} from './v2/ui.js?v=2.4';
 const $=id=>document.getElementById(id);const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;const fresh=()=>({version:1,project:'Mon chantier',plans:[],points:[],controls:[],criteria:{low:'',high:'',lateral:'',minSlope:'',slopePolicy:'numeric'}});let data=fresh(),workspace=null,quality=null,active='',selected='',mode='',zoom=100,db;const fields=['ref','loc','left','right','slope','drop','depth','note','width','tolLow','tolHigh','tolLateral','tolSlope','tolPolicy','treatment','treatmentStatus','treatmentNote','transverseMethod','transverse','altMode','ngfTarget','ngfLeft','ngfRight','tolFlatness','referenceMode','finishedNgf','reserveMm','finishedLeft','finishedRight'];const criteria=['low','high','lateral','minSlope','slopePolicy','flatness'];const num=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v));const nonneg=v=>num(v)&&Number(v)>=0;const signed=v=>`${Number(v)>0?'+':''}${Number(v)} mm`;const fmt=v=>Number(v.toFixed(2)).toLocaleString('fr-FR');let timer;
 function say(s){
  const toast=$('notice');toast.textContent=s;toast.hidden=false;
@@ -749,14 +751,49 @@ $('import').onclick=()=>$('files').click();let pdfjs;function fileURL(f){return 
 function download(name,content,type){let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}const safeCSV=v=>{let s=String(v??'');if(/^[=+@\-]/.test(s)&&!/^[-+]?\d+(?:[.,]\d+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};$('csv').onclick=()=>{let rows=[['Chantier','Plan','Repère','Localisation','Écart G (mm)','Écart D (mm)','Décalage (mm)','Pente constat','Dénivelé (mm)','Distance (mm)','Pente (%)','Statut','Observations','Dernière MAJ','Tol. bas (mm)','Tol. haut (mm)','Tol. latérale (mm)','Pente min (%)','Mode pente','Largeur ouverture (mm)','Dévers latéral signé (%) positif = droite plus haute','Traitement retenu','Avancement reprise','Consignes reprise','Tol. bas spécifique','Tol. haut spécifique','Tol. latérale spécifique','Pente min spécifique','Mode pente spécifique','Mode altimétrique','Brut fini de référence (m NGF)','NGF gauche (m)','NGF droite (m)','Contrôle transversal','Écart transversal (mm)','Origine contrôle transversal','Conformité transversale','Conformité G','Conformité D','Tol. sous règle (mm)','Résultat technique global','Accepté sans reprise (décision)','Écart G au brut fini (libellé)','Écart D au brut fini (libellé)','Sol fini (m NGF)','Réservation GO (mm)','Niveau G / zéro fini (mm)','Niveau D / zéro fini (mm)','Mode référence GO']];for(const p of data.points){let r=evaluate(p),c=effectiveCriteria(p);rows.push([data.project,data.plans.find(x=>x.id===p.planId)?.name,p.ref,p.loc,r.left,r.right,r.delta,p.slope,p.drop,p.depth,r.pct===null?'':fmt(r.pct),followupLabel(r),p.note,p.updated,c.low,c.high,c.lateral,c.minSlope,c.slopePolicy,p.width,r.crossfall===null?'':fmt(r.crossfall),treatments[p.treatment??'']??p.treatment,treatmentStates[p.treatmentStatus??'']??p.treatmentStatus,p.treatmentNote,p.tolLow,p.tolHigh,p.tolLateral,p.tolSlope,p.tolPolicy,r.altMode,num(r.ngfTarget)?ngf(r.ngfTarget):'',r.altMode==='ngf'&&num(p.ngfLeft)?ngf(p.ngfLeft):'',r.altMode==='ngf'&&num(p.ngfRight)?ngf(p.ngfRight):'',r.transverseMethod==='rule'?'Sous règle':'Bord à bord',r.transverse,r.transverseSource,r.lateral===null?'À vérifier':r.lateral?'Conforme':'Non conforme',r.altitudeLeft===null?'À vérifier':r.altitudeLeft?'Conforme':'Non conforme',r.altitudeRight===null?'À vérifier':r.altitudeRight?'Conforme':'Non conforme',c.flatness,names[r.technicalStatus],r.acceptedWithoutRepair?'Oui':'Non',nbfLabel(r.left),nbfLabel(r.right),num(r.finishedNgf)?ngf(r.finishedNgf):'',r.reserveMm,r.altMode==='finished'?p.finishedLeft:'',r.altMode==='finished'?p.finishedRight:'',r.referenceMode])}download('releves-seuils.csv','\ufeff'+rows.map(r=>r.map(safeCSV).join(';')).join('\r\n'),'text/csv;charset=utf-8')};$('backup').onclick=()=>download('gcc-autocontroles-sauvegarde.json',JSON.stringify(data),'application/json');$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(d.version!==1||typeof d.project!=='string'||!Array.isArray(d.plans)||!Array.isArray(d.points)||!d.criteria||d.plans.some(p=>typeof p.id!=='string'||typeof p.name!=='string'||!/^data:image\/(png|jpeg|webp);base64,/.test(p.image))||d.points.some(p=>typeof p.id!=='string'||typeof p.ref!=='string'||!d.plans.some(q=>q.id===p.planId)||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1))throw Error('Sauvegarde non valide');if(confirm('Remplacer uniquement le chantier actif par cette sauvegarde ?')){data=normalizeProject(d);active='';selected='';zoom=100;setMode('');refresh();quality?.reset();save();say('Sauvegarde restaurée.')}}catch(err){say('Restauration impossible : '+err.message)}finally{e.target.value=''}};
 
 let reportBusy=false;
-function reportSelection(){const scope=$('pdfScope').value,filter=$('pdfFilter').value;const plans=data.plans.filter(p=>scope==='all'||p.id===active);const ids=new Set(plans.map(p=>p.id));const points=data.points.filter(p=>ids.has(p.planId)&&(filter==='all'||evaluate(p).status===filter));return {plans,points,scope,filter}}
+function reportSelection(){const scope=$('pdfScope').value,filter=$('pdfFilter').value;const plans=data.plans.filter(p=>scope==='all'||p.id===active);const ids=new Set(plans.map(p=>p.id));const points=data.points.filter(p=>{if(!ids.has(p.planId))return false;const v=evaluate(p);return filter==='all'||(filter==='repair'?v.technicalStatus==='bad'&&!v.acceptedWithoutRepair:v.technicalStatus===filter)});return {plans,points,scope,filter}}
 function reportPreview(){const {plans,points}=reportSelection();$('pdfCount').textContent=points.length+' seuil(s) à exporter · '+plans.filter(pl=>points.some(p=>p.planId===pl.id)).length+' plan(s)';$('pdfGenerate').disabled=reportBusy||!points.length;$('pdfSize').disabled=!$('pdfPlans').checked;}
 $('pdf').onclick=()=>{$('pdfScope').querySelector('option[value="active"]').disabled=!active;if(!active)$('pdfScope').value='all';$('pdfStatus').textContent='';reportPreview();$('pdfDialog').showModal()};
 for(const k of ['pdfScope','pdfFilter','pdfPlans','pdfDetails'])$(k).onchange=reportPreview;
 $('pdfClose').onclick=()=>{if(!reportBusy)$('pdfDialog').close()};
 $('pdfDialog').addEventListener('cancel',e=>{if(reportBusy)e.preventDefault()});
-$('pdfGenerate').onclick=async()=>{if(reportBusy)return;const sel=reportSelection();if(!sel.points.length)return;reportBusy=true;$('pdfClose').disabled=true;$('pdfStatus').textContent='Génération du rapport…';reportPreview();try{const testLabel=v=>v===null?'à vérifier':v?'conforme':'non conforme';const rows=sel.points.map(p=>{const r=evaluate(p);let updated='';if(p.updated){const d=new Date(p.updated);if(!Number.isNaN(d.getTime()))updated=d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}return {...p,...r,criteria:effectiveCriteria(p),treatment:treatments[p.treatment??'']??'Non définie',treatmentStatus:treatmentStates[p.treatmentStatus??'']??'Non défini',updated,tests:'Altimétrie : '+testLabel(r.altitude)+' · '+(r.transverseMethod==='rule'?'Planéité sous règle':'Écart bord à bord')+' : '+testLabel(r.lateral)+' · Pente : '+testLabel(r.slope)}});const model={project:data.project,plans:sel.plans.map(pl=>({id:pl.id,name:pl.name,image:pl.image})),rows};const scopeLabel=({all:'Rapport complet',bad:'Plan de reprises – non conformes',partial:'Contrôles à compléter'})[sel.filter]+' · '+(sel.scope==='active'?'Plan sélectionné':'Tous les plans');const opt={scopeLabel,filter:sel.filter,author:$('pdfAuthor').value.trim(),plans:$('pdfPlans').checked,planSize:$('pdfSize').value,details:$('pdfDetails').checked};const {createReport}=await import('./report-pdf.js?v=1.9');const pdf=await createReport(model,opt);const stamp=new Date();const day=[stamp.getFullYear(),String(stamp.getMonth()+1).padStart(2,'0'),String(stamp.getDate()).padStart(2,'0')].join('-');const site=String(model.project||'chantier').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'chantier';download('GCC-'+(sel.filter==='bad'?'reprises':sel.filter==='partial'?'a-completer':'autocontroles')+'-'+site+'-'+day+'.pdf',pdf,'application/pdf');$('pdfStatus').textContent='PDF généré. Vérifie le dossier de téléchargements.';say('Rapport PDF généré : '+rows.length+' seuil(s).')}catch(e){$('pdfStatus').textContent='Export impossible : '+e.message;say('Erreur lors de l’export PDF.')}finally{reportBusy=false;$('pdfClose').disabled=false;reportPreview()}};
 
+function measureForPDF(r){
+ return {result:evaluate(r),criteria:effectiveCriteria(r),treatment:treatments[r.treatment??'']||'Non défini',treatmentState:treatmentStates[r.treatmentStatus??'']||'Non défini'}
+}
+async function exportPDF(rows,options={}){
+ if(reportBusy||!rows.length)return;
+ reportBusy=true;
+ const modal=$('pdfDialog').open;
+ const update=msg=>{if(modal)$('pdfStatus').textContent=msg;else say(msg)};
+ $('pdfClose').disabled=true;reportPreview();update('Préparation du PDF…');
+ try{
+  // Snapshot before any asynchronous work. Filters and current project can change mid-export.
+  const ids=new Set(rows.map(({r})=>r.id));
+  const sources=new Set(rows.map(({r})=>r.linkedFrom).filter(Boolean));
+  const planIds=new Set(rows.map(({r})=>r.planId));
+  const plans=data.plans.filter(pl=>planIds.has(pl.id)).map(({id,name,image})=>({id,name,image:options.plans===false?null:image}));
+  const controls=data.controls.filter(r=>sources.has(r.id)||ids.has(r.linkedFrom));
+  const snapshot=structuredClone({project:{project:data.project,controls,plans},rows});
+  const measures=new Map(rows.filter(({r})=>!r.template).map(({r})=>[r.id,measureForPDF(r)]));
+  const {createReport}=await import('./report-pdf.js?v=2.4');
+  const pdf=await createReport(snapshot.project,snapshot.rows,r=>measures.get(r.id),options);
+  const stamp=new Date();
+  const day=[stamp.getFullYear(),String(stamp.getMonth()+1).padStart(2,'0'),String(stamp.getDate()).padStart(2,'0')].join('-');
+  const slug=v=>String(v||'chantier').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,65);
+  const first=snapshot.rows[0].r;
+  const type=options.grouped?(options.thresholdsOnly?'Seuils':'Controles'):slug((first.template?.name||'Seuil')+'-'+first.ref);
+  download('GCC-'+type+'-'+slug(snapshot.project.project)+'-'+day+'.pdf',pdf,'application/pdf');
+  update('PDF généré · '+rows.length+' fiche(s). Consulte les téléchargements de ton navigateur.')
+ }catch(err){update('Export impossible · '+err.message)}
+ finally{reportBusy=false;$('pdfClose').disabled=false;reportPreview()}
+}
+$('pointPDF').onclick=()=>{const r=point();if(r)exportPDF([{r}])};
+$('pdfGenerate').onclick=()=>{
+ const sel=reportSelection();
+ const title=({all:'Rapport de contrôle des seuils',bad:'Seuils non conformes',partial:'Seuils à compléter',repair:'Reprises à prévoir'})[sel.filter];
+ exportPDF(sel.points.map(r=>({r})),{title,thresholdsOnly:true,grouped:true,scopeLabel:sel.scope==='active'?'Plan sélectionné':'Tous les plans',author:$('pdfAuthor').value.trim(),plans:$('pdfPlans').checked,planSize:$('pdfSize').value,details:$('pdfDetails').checked})
+};
 function renderWorkspace(){if(!workspace)return;$('workspaceProject').replaceChildren(...workspace.projects.map(p=>new Option(p.id===workspace.activeId?data.project:p.data.project,p.id)));$('workspaceProject').value=workspace.activeId}
 function refresh(){$('project').value=data.project;criteria.forEach(k=>$(k).value=data.criteria[k]??'');renderPlans();renderForm();renderWorkspace()}
 function switchProject(id){const p=workspace.projects.find(x=>x.id===id);if(!p)return;workspace.projects.find(x=>x.id===workspace.activeId).data=data;workspace.activeId=id;data=p.data;active='';selected='';zoom=100;setMode('');refresh();quality?.reset();save()}
@@ -769,7 +806,7 @@ try{db=await openDB();workspace=workspaceFrom(await read(),fresh(),uid());$('syn
 quality=mountQuality({project:()=>data,templates:()=>workspace.templates,setTemplates:t=>{workspace.templates=t;save()},save,uid,notice:say,threshold:p=>evaluate(p),
  openPoint(id){$('filter').value='all';selectPoint(id)},
  openPlan(id){$('plans').value=id;$('plans').onchange()},
- download,safeCSV});refresh();quality.show('dashboard');
+ download,safeCSV,exportPDF});refresh();quality.show('dashboard');
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').textContent='Accès hors connexion prêt'}).catch(()=>{$('offline').textContent='Accès hors connexion indisponible'});
 </script></body></html>

@@ -1,19 +1,20 @@
 // The cache is exclusive to v2-test, including on a shared GitHub Pages origin.
 const prefix = 'gcc-autocontroles-v2-test-';
-const cacheName = prefix + '2.3.0';
+const cacheName = prefix + '2.4.0';
 const files = [
   './',
   './assets/app-192.png',
   './assets/app-512.png',
   './app.webmanifest',
   './assets/logo-gcc-autocontroles.png',
-  './v2/quality.css?v=2.3',
-  './v2/ui.js?v=2.3',
+  './v2/quality.css?v=2.4',
+  './v2/ui.js?v=2.4',
   './v2/icons.js?v=2.3',
   './v2/chantier.svg',
   './v2/engine.js?v=2.1',
   './v2/gcc-templates.js?v=2.1',
-  './report-pdf.js?v=1.9',
+  './report-pdf.js?v=2.4',
+  './v2/report-data.js?v=2.4',
 ];
 const urls = files.map((path) => new URL(path, self.registration.scope).href);
 self.addEventListener('install', (event) =>
