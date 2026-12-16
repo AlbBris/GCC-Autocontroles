@@ -199,7 +199,7 @@ export function mountQuality(api) {
       refresh();
       api.notice(count(templates().length, 'modèle') + ' disponibles.');
     } catch (err) {
-      api.notice('Import impossible · ' + err.message);
+      api.notice('Import impossible, ' + err.message);
     } finally {
       e.target.value = '';
     }
@@ -274,18 +274,17 @@ export function mountQuality(api) {
     const desc = [
       r.loc,
       r.assignee,
-      due && (late ? 'En retard · ' : 'Échéance ') + due.toLocaleDateString('fr-FR'),
+      due && (late ? 'En retard depuis le ' : 'Échéance ') + due.toLocaleDateString('fr-FR'),
       findPlan(r.planId)?.name,
       date(r.updated),
     ]
       .filter(Boolean)
-      .join(' · ');
+      .join(', ');
     if (late) b.classList.add('late');
     b.append(
       block('tile ' + statusClass(s), icon(kind)),
-      block('grow', el('strong', title + ' · ' + r.ref), el('small', desc || 'Sans plan')),
+      block('grow', el('strong', title + ' / ' + r.ref), el('small', desc || 'Sans plan')),
       status(s),
-      icon('right'),
     );
     return b;
   }
@@ -300,15 +299,16 @@ export function mountQuality(api) {
     const all = entries(),
       metrics = $('metrics');
     metrics.replaceChildren();
-    for (const [key, title, glyph] of [
-      ['all', 'Contrôles', 'forms'],
-      ['todo', 'À compléter', 'clock'],
-      ['issue', 'Écarts à traiter', 'nc'],
-      ['clear', 'Conformes / acceptés', 'ok'],
+    metrics.hidden = !all.length;
+    for (const [key, title] of [
+      ['all', 'Contrôles'],
+      ['todo', 'À compléter ou valider'],
+      ['issue', 'Écarts à traiter'],
+      ['clear', 'Conformes ou acceptés'],
     ]) {
       const n = all.filter((x) => matchState(x.s, key)).length;
       const b = btn('', () => show('forms', key), 'metric ' + key);
-      b.append(block('tile', icon(glyph)), block('metricText', el('b', n), el('span', title)), icon('right'));
+      b.append(el('b', n), el('span', title));
       metrics.append(b);
     }
     const quick = $('quick');
@@ -330,8 +330,9 @@ export function mountQuality(api) {
       recent.append(
         empty(
           'forms',
-          'Aucun contrôle pour le moment',
-          'Tes dernières fiches et tes relevés apparaîtront ici.',
+          'Aucune fiche enregistrée',
+          'Choisissez un ouvrage dans les favoris ou démarrez un relevé de seuil.',
+          btn('Relever un seuil', () => show('thresholds'), 'link', 'thresholds'),
         ),
       );
     const p = $('recentPlans');
@@ -353,7 +354,6 @@ export function mountQuality(api) {
           el('strong', pl.name),
           el('small', count(all.filter((x) => x.r.planId === pl.id).length, 'contrôle')),
         ),
-        icon('right'),
       );
       p.append(b);
     }
@@ -361,8 +361,8 @@ export function mountQuality(api) {
       p.append(
         empty(
           'plans',
-          'Aucun plan importé',
-          'PDF, PNG, JPEG ou WebP',
+          'Repérage sur plan',
+          'Importez un PDF ou une image pour situer les contrôles.',
           btn('Ajouter un plan', () => $('import').click(), 'link', 'plus'),
         ),
       );
@@ -394,7 +394,7 @@ export function mountQuality(api) {
           );
           const fav = favorites().includes(t);
           const star = tool(
-            (fav ? 'Retirer des favoris · ' : 'Ajouter aux favoris · ') + name(t),
+            (fav ? 'Retirer des favoris, ' : 'Ajouter aux favoris, ') + name(t),
             () => {
               project().favorites = fav
                 ? favorites()
@@ -480,7 +480,7 @@ export function mountQuality(api) {
         empty(
           'search',
           'Aucun résultat',
-          'Modifie les filtres ou crée une nouvelle fiche.',
+          'Vérifiez les filtres ou créez une fiche.',
           btn('Tous les contrôles', () => show('forms'), 'link', 'forms'),
         ),
       );
@@ -500,7 +500,7 @@ export function mountQuality(api) {
       $('search').value.trim() ? 'Recherche « ' + $('search').value.trim() + ' »' : '',
     ]
       .filter(Boolean)
-      .join(' · ');
+      .join(', ');
     api.exportPDF(
       filtered().map(({ r }) => ({ r })),
       { grouped: true, scopeLabel },
@@ -531,7 +531,7 @@ export function mountQuality(api) {
                 f.label +
                 ' : ' +
                 (r.answers[f.id] || '—') +
-                (r.pointNotes?.[f.id] ? ' · ' + r.pointNotes[f.id] : ''),
+                (r.pointNotes?.[f.id] ? ', ' + r.pointNotes[f.id] : ''),
             )
             .join('\n')
         : r.note;
@@ -578,8 +578,8 @@ export function mountQuality(api) {
       const field = t.fields.find((f) => norm(f.label).includes('description'));
       const issues = checks(linked)
         .filter((f) => norm(linked.answers[f.id]) === 'non conforme')
-        .map((f) => f.label + (linked.pointNotes?.[f.id] ? ' · ' + linked.pointNotes[f.id] : ''));
-      if (field && issues.length) r.answers[field.id] = name(linked.template) + ' · ' + issues.join(', ');
+        .map((f) => f.label + (linked.pointNotes?.[f.id] ? ', ' + linked.pointNotes[f.id] : ''));
+      if (field && issues.length) r.answers[field.id] = name(linked.template) + ', ' + issues.join(', ');
     }
     return r;
   }
@@ -610,7 +610,7 @@ export function mountQuality(api) {
       host.append(
         empty(
           'plans',
-          'Ajoute un plan pour commencer',
+          'Aucun plan sur ce chantier',
           'Les plans sont partagés entre les fiches et les seuils de ce chantier.',
           btn('Importer un plan', () => $('import').click(), 'primary', 'upload'),
         ),
@@ -667,8 +667,8 @@ export function mountQuality(api) {
     zoom(0);
     host.append(block('bar mapbar', select, ...(placing ? [cancel] : [add, thresholds])));
     const caption = placing
-      ? 'Touche le plan pour placer ' + name(placing.template) + ' · ' + placing.ref
-      : 'Sélectionne un repère pour ouvrir sa fiche.';
+      ? 'Touchez le plan pour placer ' + name(placing.template) + ', ' + placing.ref
+      : 'Sélectionnez un repère pour ouvrir sa fiche.';
     const group = block(
       'bar',
       tool('Réduire', () => zoom(-50), 'minus'),
@@ -740,7 +740,7 @@ export function mountQuality(api) {
         continue;
       }
       const b = btn(r.ref, () => open(item), 'pin ' + statusClass(s));
-      b.title = item.title + ' · ' + r.ref + ' · ' + labels[s];
+      b.title = item.title + ' / ' + r.ref + ', ' + labels[s];
       b.style.left = r.x * 100 + '%';
       b.style.top = r.y * 100 + '%';
       if (placing) b.style.pointerEvents = 'none';
@@ -838,7 +838,7 @@ export function mountQuality(api) {
     const flip = btn('±', () => {
       if (!n.value) {
         n.focus();
-        api.notice('Saisis une valeur avant de changer son signe.');
+        api.notice('Saisissez une valeur avant de changer son signe.');
         return;
       }
       n.value = String(-Number(n.value));
@@ -866,7 +866,7 @@ export function mountQuality(api) {
       meter = el('progress'),
       title = el('strong'),
       counter = el('span');
-    const next = btn('À suivre', jump, 'primary', 'down');
+    const next = btn('À suivre', jump, 'primary');
     const bar = block(
       'editbar',
       tool('Retour', back, 'left'),
@@ -965,7 +965,7 @@ export function mountQuality(api) {
       );
       grid.append(field('Chargé de la reprise', action), field('Échéance', deadline));
     }
-    if (source) info.append(btn('Fiche d’origine · ' + source.ref, () => edit(source), 'link', 'left'));
+    if (source) info.append(btn('Fiche d’origine ' + source.ref, () => edit(source), 'link'));
     let box = grid,
       first = true,
       end = false;
@@ -1085,7 +1085,7 @@ export function mountQuality(api) {
       );
       const related = records().find((x) => x.linkedFrom === r.id && isNC(x.template));
       link = btn(
-        related ? 'Consulter la NC · ' + related.ref : 'Ouvrir une non-conformité',
+        related ? 'Consulter la NC ' + related.ref : 'Ouvrir une non-conformité',
         () => {
           if (related) return edit(related);
           const question = r.template.fields.find(
@@ -1125,7 +1125,7 @@ export function mountQuality(api) {
       'Supprimer',
       () => {
         if (records().some((x) => x.linkedFrom === r.id)) {
-          api.notice('Supprime d’abord la non-conformité liée.');
+          api.notice('Supprimez d’abord la non-conformité liée.');
           return;
         }
         if (!confirm('Supprimer la fiche ' + r.ref + ' et ses photos ?')) return;
@@ -1147,14 +1147,14 @@ export function mountQuality(api) {
         'surface note',
         stateHint,
         btn('Photos', () => go(evidence), 'link', 'camera'),
-        btn('Fin de fiche', () => go(conclusion), 'link', 'arrow'),
+        btn('Fin de fiche', () => go(conclusion), 'link'),
       ),
     );
     function paint() {
       const s = evaluateRecord(r).status,
         p = progress(r),
         todo = tracked.filter((f) => missing(r, f));
-      title.textContent = name(r.template) + ' · ' + r.ref;
+      title.textContent = name(r.template) + ' / ' + r.ref;
       meter.max = p.total || 1;
       meter.value = p.done;
       counter.textContent = p.done + '/' + p.total;
@@ -1166,7 +1166,7 @@ export function mountQuality(api) {
           'p',
           todo.length
             ? count(todo.length, 'point') + ' à renseigner ou à vérifier.'
-            : 'Vérifie les réponses et le visa avant diffusion.',
+            : 'Vérifiez les réponses et le visa avant diffusion.',
         ),
       );
       next.lastChild.textContent = todo.length ? 'Point suivant' : 'Synthèse';
