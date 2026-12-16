@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#edf0f9" opacity=".12" stroke-width=".8"/></pattern>
+ <pattern id="rebar" width="6" height="24" patternUnits="userSpaceOnUse"><path d="M2 0V24" stroke="#a1a7b0" stroke-width=".8"/></pattern>
+ <g id="truss" stroke="#ffd800" stroke-width="1.25"><path d="M0 0H60V10H0ZM0 10L10 0L20 10L30 0L40 10L50 0L60 10"/></g>
+ <g id="floor" stroke="#c3c7cf" stroke-width="1">
+ <path fill="#34373d" d="M0 0L156 -46L350 -4L196 46Z"/>
+ <path fill="#24272e" d="M0 0V6L196 53L350 3V-4L196 46Z"/>
+ <path d="M196 46V53M156 -46V-36M0 6L196 53" stroke="#f4f4f6" stroke-width="1.3"/>
+ <path fill="#30333a" d="M6 8V43L14 45V10ZM55 20V55L63 57V22ZM111 33V68L119 70V35ZM185 50V85L196 88V53L204 50V85L196 88M244 37V72L251 70V35ZM292 22V57L299 55V20ZM338 7V42L344 40V5Z"/>
+ <path d="M14 45L21 43V12M63 57L70 55V24M119 70L126 68V37M244 72L237 70V40M292 57L285 55V25M338 42L331 40V10"/>
+ <path opacity=".6" d="M22 37L43 31V18M69 51L85 47V27M126 65L160 55V44M205 72L236 62M251 60L283 50M300 43L331 33"/>
+ </g>
+ <g id="rail" stroke="#f3cf17" stroke-width="1"><path d="M0 0V-14M24 6V-8M48 12V-2M72 17V3M96 23V9M0 -12L96 11M0 -6L96 17"/></g>
+ <g id="city" stroke="#797e89" stroke-width=".8"><path d="M0 200V26L39 16L74 23V200M39 16V180M8 24V14L32 8L58 13V20M32 8V17M6 32V164M14 30V164M22 28V164M30 26V164M45 25V164M51 26V164M57 27V164M63 28V164M69 29V164"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0H640V260H0Z"/>
+<g opacity=".44"><use xlink:href="#city" x="48" y="146"/><use xlink:href="#city" x="121" y="174"/><use xlink:href="#city" x="491" y="115"/><use xlink:href="#city" x="595" y="93"/></g>
+<g stroke="#949aa7" opacity=".48" stroke-width=".8"><path d="M-25 222L531 54M27 245L578 77M329 49L665 124M20 124L632 260M-20 174L436 278M90 64V260M520 0V260" stroke-dasharray="5 5"/><path d="M188 75V247M381 100V260M535 70V240M180 94H196M373 105H389M527 82H543M78 133H102M90 121V145M512 90H528M71 199H109M90 180V218"/></g>
+<g transform="translate(461 59)">
+ <g transform="rotate(90) scale(1 1.65)"><use xlink:href="#truss"/><use xlink:href="#truss" x="60"/><use xlink:href="#truss" x="120"/><use xlink:href="#truss" x="180"/></g>
+ <g stroke="#ffda00" stroke-width="1.35"><path d="M-20 211V0H3V209M-26 -1H10V6H-26Z" fill="#34363a"/><path d="M-21 -10L-7 -50L6 -10M-16 -23H1L-12 -35H-3L-21 -10M-303 -10L-7 -50L99 -10M-159 -10L-7 -50M-303 -10H-362V0H123V-10H90"/>
+ <path d="M-347 -10L-7 -49L122 -10" opacity=".6"/>
+ <path d="M-33 1V18H-20V1ZM-31 4H-23V12H-31Z" fill="#34363a"/>
+ <path d="M80 0V14H117V0M90 0V14M100 0V14M110 0V14M78 -15H119V-10M82 -15V-10M108 -15V-10"/>
+ <path d="M-260 0V65L-256 70L-252 65V0M-256 70V74Q-256 80 -251 76" />
+ <path d="M-266 0H-246V5H-266ZM-261 62H-251V67H-261Z" fill="#ffd800"/></g>
+ <g transform="translate(-360 -10)"><use xlink:href="#truss"/><use xlink:href="#truss" x="60"/><use xlink:href="#truss" x="120"/><use xlink:href="#truss" x="180"/><use xlink:href="#truss" x="240"/><use xlink:href="#truss" x="300"/><use xlink:href="#truss" x="360"/><use xlink:href="#truss" x="420"/></g>
+</g>
+<g transform="translate(242 159)">
+ <use xlink:href="#floor" y="84"/><use xlink:href="#floor" y="42"/><use xlink:href="#floor"/>
+ <g stroke="#aab0bc"><path d="M42 2L180 -40M83 11L218 -30M124 21L261 -22M160 33L308 -13M39 -12L233 33M76 -22L272 20M116 -34L313 9" opacity=".48"/>
+ <path fill="#393c42" d="M99 -10V-60L158 -76L211 -64V-16L151 2ZM99 -60L151 -48L211 -64M151 -48V2M166 -2V-36L187 -42V-8M110 -7V-41L132 -36V-2"/>
+ <path d="M99 -60V-74M104 -59V-74M110 -57V-70M145 -49V-64M151 -48V-64M157 -50V-64M206 -62V-77M211 -64V-80M158 -76V-90M164 -75V-88"/>
+ <path fill="url(#rebar)" d="M54 12V-17H68V15ZM181 41V8H205V43ZM287 13V-18H301V10ZM333 -1V-27H346V-3Z"/></g>
+ <use xlink:href="#rail"/><use xlink:href="#rail" x="97" y="23"/><use xlink:href="#rail" transform="translate(350 -4) scale(-.8 1.09)"/><use xlink:href="#rail" transform="translate(273 21) scale(-.8 1.09)"/>
+</g>
+<g transform="translate(56 238) scale(.71)"><use xlink:href="#floor" y="42"/><use xlink:href="#floor"/><use xlink:href="#rail"/><use xlink:href="#rail" x="96" y="23"/></g>
+</svg>
